@@ -1,0 +1,6 @@
+{
+  "name": "Toronto PF&R Ferry & Parks Portal",
+  "description": "Real-Time Ferry Operations & Passenger Management System for Toronto Parks, Forestry & Recreation (Demo Platform).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

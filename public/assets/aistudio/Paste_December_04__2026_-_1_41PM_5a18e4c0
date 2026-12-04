@@ -1,0 +1,1294 @@
+# MASTER PROMPT: REAL-TIME FERRY OPERATIONS & PASSENGER MANAGEMENT WEB APPLICATION
+
+## 1. YOUR ROLE
+
+Act as a Senior Full-Stack Software Engineer, UI/UX Designer, Software Architect, Database Designer, and Quality Assurance Engineer.
+
+Your task is to design and develop a complete, professional, modern, responsive, and fully interactive web application titled:
+
+**Real-Time Ferry Operations & Passenger Management System**
+
+The application is a redesigned and modernized digital platform for Toronto Parks, Forestry & Recreation (PF&R), with a primary focus on ferry transportation, passenger information, operational management, public announcements, and citizen services.
+
+This is an internship submission project. The final result must look like a professionally developed government digital service, not a basic college project or a static UI prototype.
+
+IMPORTANT: Do not just create attractive screens. Build a functional application with working navigation, interactive components, realistic demo data, operational workflows, role-based dashboards, and functional CRUD operations.
+
+---
+
+# 2. MOST IMPORTANT DEVELOPMENT REQUIREMENTS
+
+Follow these requirements throughout development:
+
+1. The application must run immediately after installation.
+2. Include a prominent **"Explore Demo"** or **"Try Live Demo"** button on the landing page.
+3. Clicking this button must automatically load the application with preconfigured demo data.
+4. Do not require users to register, configure APIs, create a database, or enter API credentials to explore the demo.
+5. All essential functionality must work with local demo data.
+6. Use localStorage to persist demo changes, including bookings, alerts, passenger records, and operational updates.
+7. Provide a reset-demo-data feature to restore the original dataset.
+8. Simulate real-time ferry status and schedule updates using local data and controlled intervals.
+9. Every visible button, navigation link, dropdown, tab, modal, filter, search field, and form must have a working action.
+10. Do not include buttons that look functional but do nothing.
+11. Do not use external APIs as mandatory dependencies.
+12. Handle empty states, loading states, validation errors, and success messages properly.
+13. Do not leave TODO comments, placeholder pages, or unfinished features.
+14. Use realistic Toronto ferry-related demo information.
+15. Prioritize functionality, responsiveness, accessibility, and professional presentation.
+
+The application must be usable offline after dependencies have been installed and the development server has started.
+
+---
+
+# 3. RECOMMENDED TECHNOLOGY STACK
+
+Use the following stack unless the existing project structure requires a compatible alternative.
+
+### Frontend
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Lucide React icons
+
+### UI Components
+- Reusable React components
+- Responsive layouts
+- Modern dashboard cards
+- Interactive data tables
+- Charts and visualizations using Recharts
+- Modal dialogs
+- Toast notifications
+- Form validation
+
+### Data and State Management
+- React Context API or Zustand
+- localStorage for persistent demo data
+- Preloaded JSON seed data
+- Simulated REST API service layer
+
+### Charts and Analytics
+- Recharts
+
+### Maps
+- Leaflet or a locally rendered interactive SVG map.
+- Do not make the application's essential functionality depend on external map tiles.
+- Include realistic ferry terminals, routes, and location markers.
+
+### Backend Architecture
+Create a modular service layer that can later connect to a real backend or headless CMS.
+
+For the internship demonstration, use a fully functional local mock backend with simulated API calls.
+
+Keep the architecture scalable so Supabase, Strapi, WordPress, or another REST backend can be integrated later.
+
+---
+
+# 4. APPLICATION DESIGN AND BRAND IDENTITY
+
+Create a premium government-service design inspired by modern Toronto municipal digital services.
+
+### Design Direction
+
+The interface should feel:
+- Professional
+- Clean
+- Modern
+- Trustworthy
+- Accessible
+- Minimal
+- Information-rich without being cluttered
+
+### Suggested Color Palette
+
+- Primary Navy: #12304A
+- Deep Blue: #164E73
+- Accent Blue: #2684B8
+- Teal: #13A89E
+- Background: #F5F7FA
+- Surface: #FFFFFF
+- Primary Text: #1B2935
+- Secondary Text: #657483
+- Success: #16865C
+- Warning: #D99A28
+- Danger: #D94848
+
+Use status colors consistently.
+
+### Typography
+
+Use Inter or a similar readable sans-serif font.
+
+### Design Requirements
+
+- Consistent spacing and typography.
+- Rounded cards with subtle shadows.
+- Professional icons.
+- Clear visual hierarchy.
+- Well-designed tables and forms.
+- Responsive side navigation.
+- Desktop, tablet, and mobile support.
+- Smooth but subtle transitions.
+- Accessible color contrast.
+- No excessive gradients, glassmorphism, or unnecessary animations.
+
+Create a unified design system and reusable components.
+
+---
+
+# 5. APPLICATION STRUCTURE
+
+Build two main experiences:
+
+## A. Public Citizen & Visitor Portal
+
+Accessible to citizens and tourists without authentication.
+
+Navigation:
+
+1. Home
+2. Parks & Trails
+3. Ferry & Transportation
+4. Recreation Programs
+5. Permits & Bookings
+6. Events & News
+7. Contact & Support
+
+Include a global search bar.
+
+## B. Staff & Administration Portal
+
+A separate dashboard for internal operations.
+
+Roles:
+- Passenger / Citizen
+- Operations Staff
+- Administrator
+- Senior Management
+
+Provide role-based navigation and permissions.
+
+The demo should offer a role selector so evaluators can immediately explore every dashboard without needing real credentials.
+
+---
+
+# 6. PUBLIC HOME PAGE
+
+Create a professional landing page with the following sections.
+
+### Header
+- PF&R-inspired branding.
+- Main navigation.
+- Global search.
+- Accessibility settings.
+- Language selector.
+- Explore Demo button.
+- Sign in / Dashboard option.
+
+### Hero Section
+
+Headline:
+
+"Explore Toronto. Stay Connected."
+
+Subheading:
+
+"Your gateway to Toronto's parks, recreation programs, and ferry transportation services."
+
+Include:
+- Primary CTA: Explore Ferry Services
+- Secondary CTA: Explore Parks
+- A beautiful ferry or Toronto waterfront hero image.
+
+### Live Ferry Status Overview
+
+Display:
+- Number of active routes.
+- Number of operating ferries.
+- Next departures.
+- Current service status.
+- Active service alerts.
+
+### Quick Access Cards
+
+- Ferry Schedules
+- Book Ferry Tickets
+- Parks & Trails
+- Recreation Programs
+- Permits & Bookings
+- Events & Announcements
+
+### Additional Sections
+
+- Popular destinations.
+- Upcoming ferry departures.
+- Important announcements.
+- Featured parks.
+- Latest news.
+- Contact and support information.
+
+All sections must be connected to the application's demo data.
+
+---
+
+# 7. FERRY & TRANSPORTATION MODULE
+
+This is the CORE FEATURE of the application.
+
+Create a dedicated ferry information and operations experience.
+
+## 7.1 Ferry Dashboard
+
+Display:
+
+- Total ferries.
+- Active ferries.
+- Delayed ferries.
+- Cancelled services.
+- Active routes.
+- Total passenger capacity.
+- Current passenger bookings.
+
+Use visually appealing statistic cards.
+
+## 7.2 Ferry Routes
+
+Create realistic demo routes around Toronto Harbour and Toronto Islands.
+
+Suggested locations:
+- Jack Layton Ferry Terminal
+- Centre Island
+- Hanlan's Point
+- Ward's Island
+
+Each route should include:
+
+- Route ID.
+- Origin terminal.
+- Destination terminal.
+- Estimated travel duration.
+- Distance.
+- Operating status.
+- Assigned ferries.
+- Departure schedule.
+- Passenger capacity.
+
+Allow users to:
+- View routes.
+- Search routes.
+- Filter by destination.
+- View route details.
+- View upcoming departures.
+
+## 7.3 Ferry Schedules
+
+Create an interactive schedule management system.
+
+Display:
+- Departure time.
+- Arrival time.
+- Origin.
+- Destination.
+- Ferry name.
+- Available seats.
+- Total capacity.
+- Service status.
+
+Features:
+- Search schedules.
+- Filter by route.
+- Filter by date.
+- Filter by status.
+- Sort table columns.
+- View schedule details.
+- Add new schedules (staff/admin).
+- Edit schedules.
+- Cancel schedules.
+- Refresh schedules.
+
+Use realistic departure times and dynamically update upcoming departure indicators.
+
+## 7.4 Real-Time Service Status Simulation
+
+Implement a simulated real-time engine.
+
+Possible statuses:
+- On Time
+- Boarding
+- Departed
+- Delayed
+- Cancelled
+- Arrived
+
+Simulate operational changes using controlled JavaScript intervals.
+
+Examples:
+- A ferry can transition from Boarding to Departed.
+- A delayed ferry can receive an updated estimated departure.
+- A service cancellation must immediately update the public interface.
+- Changes must reflect in the staff dashboard and public schedule.
+
+Show:
+- Last updated timestamp.
+- Live status indicator.
+- Estimated departure.
+- Delay duration.
+- Operational messages.
+
+Include a manual Refresh button.
+
+IMPORTANT: Clearly label simulated live information as demo data. Never claim that the demonstration is connected to official Toronto ferry systems.
+
+---
+
+# 8. INTERACTIVE FERRY MAP
+
+Build an interactive route map.
+
+Show:
+- Ferry terminals.
+- Ferry routes.
+- Ferry locations (simulated).
+- Origin and destination markers.
+- Route connections.
+- Active and inactive services.
+
+Allow users to:
+- Click terminals.
+- View terminal details.
+- Select a route.
+- Highlight a selected route.
+- View ferry status.
+- View estimated journey duration.
+
+If an external map service is unavailable, render a beautiful local SVG map of the Toronto waterfront and Toronto Islands.
+
+The map must remain functional without external API credentials.
+
+---
+
+# 9. PASSENGER MANAGEMENT SYSTEM
+
+Create a complete passenger management module.
+
+### Passenger Information
+
+Fields:
+- Passenger ID.
+- Full name.
+- Email.
+- Phone number.
+- Booking ID.
+- Selected route.
+- Travel date.
+- Passenger count.
+- Booking date.
+- Booking status.
+
+### Features
+
+- View passengers.
+- Search passengers.
+- Filter passenger records.
+- View passenger details.
+- Add passenger records.
+- Edit passenger information.
+- Delete records with confirmation.
+- View booking history.
+
+Use realistic demo passenger records.
+
+### Passenger Dashboard
+
+Display:
+- Upcoming trips.
+- Previous trips.
+- Active bookings.
+- Cancelled bookings.
+- Booking history.
+
+---
+
+# 10. FERRY BOOKING & TICKETING SYSTEM
+
+Build a working booking workflow.
+
+### Booking Process
+
+Step 1: Select origin and destination.
+
+Step 2: Select travel date.
+
+Step 3: Select departure schedule.
+
+Step 4: Select number of passengers.
+
+Step 5: Display available capacity and estimated fare.
+
+Step 6: Enter passenger information.
+
+Step 7: Review booking details.
+
+Step 8: Confirm booking.
+
+Step 9: Generate a booking confirmation and ticket.
+
+### Booking Features
+
+- Booking reference number.
+- Passenger details.
+- Route details.
+- Departure time.
+- Travel date.
+- Passenger count.
+- Fare calculation.
+- Booking status.
+- Cancellation option.
+
+Generate a visually attractive digital ticket with:
+- Unique booking reference.
+- QR-code-style visual identifier.
+- Journey details.
+- Passenger count.
+- Booking confirmation status.
+
+Provide print/download functionality where practical.
+
+### Important Business Rules
+
+- Never allow passenger bookings beyond the available ferry capacity.
+- Update remaining capacity immediately after confirmation.
+- Prevent booking against cancelled schedules.
+- Validate passenger details.
+- Prevent duplicate or invalid bookings.
+- Restore capacity when a booking is cancelled.
+
+For demo purposes, payments should be simulated. Clearly label them as demo transactions and never request real payment information.
+
+---
+
+# 11. ALERTS & ANNOUNCEMENTS MODULE
+
+Create a centralized service alert management system.
+
+Alert categories:
+- Service Delay
+- Service Cancellation
+- Weather Warning
+- Peak Hour Notice
+- Route Change
+- General Announcement
+
+Each alert should include:
+- Alert ID.
+- Title.
+- Description.
+- Category.
+- Severity.
+- Affected route.
+- Published date.
+- Expiration date.
+- Status.
+
+### Public Features
+- View active alerts.
+- Filter announcements.
+- View alert details.
+- Display urgent notices prominently.
+- Show affected routes.
+
+### Admin Features
+- Create announcements.
+- Edit announcements.
+- Publish alerts.
+- Unpublish alerts.
+- Delete expired alerts.
+- Set severity.
+- Assign affected routes.
+
+Whenever an operational alert is created, it should appear on the public portal automatically.
+
+---
+
+# 12. STAFF OPERATIONS DASHBOARD
+
+Create a separate professional dashboard for operations staff.
+
+### Overview Cards
+- Active Ferries
+- Scheduled Departures
+- Delayed Services
+- Cancelled Services
+- Total Passengers
+- Available Capacity
+
+### Operations Management
+
+Staff must be able to:
+
+- View all ferry operations.
+- Monitor current schedules.
+- Update ferry status.
+- Add operational notes.
+- Create service alerts.
+- Update departure times.
+- Manage routes.
+- View passenger bookings.
+- Monitor ferry capacity.
+
+Include an operational activity timeline.
+
+Changes made by staff must update the public ferry information module immediately.
+
+---
+
+# 13. ADMINISTRATION DASHBOARD
+
+Create a full administration interface.
+
+### Dashboard Overview
+
+Display:
+- Total users.
+- Total passengers.
+- Total bookings.
+- Active ferries.
+- Total routes.
+- Active alerts.
+- Daily bookings.
+- Passenger trends.
+
+### User Management
+
+- View users.
+- Add users.
+- Edit users.
+- Delete users.
+- Assign roles.
+- Enable/disable accounts.
+
+### Ferry Management
+
+- Add ferries.
+- Edit ferry details.
+- Update capacity.
+- Update operational status.
+- Assign ferries to routes.
+- View ferry information.
+
+### Route Management
+
+- Add routes.
+- Edit routes.
+- Remove routes.
+- Assign terminals.
+- Manage travel duration.
+
+### Schedule Management
+
+- Create schedules.
+- Edit schedules.
+- Delete schedules.
+- Manage departure times.
+- Change service status.
+
+### Content Management
+
+- Manage announcements.
+- Manage public notices.
+- Manage news.
+- Manage featured parks and programs.
+
+Use confirmation dialogs for destructive actions.
+
+---
+
+# 14. PARKS & TRAILS MODULE
+
+Create a public-facing parks information section.
+
+Include:
+- Park name.
+- Location.
+- Description.
+- Facilities.
+- Opening hours.
+- Accessibility information.
+- Available activities.
+- Images.
+- Current notices.
+
+Features:
+- Search parks.
+- Filter by facilities.
+- View park details.
+- Mark favourite parks.
+- View location information.
+
+Use at least 6 realistic sample parks.
+
+---
+
+# 15. RECREATION PROGRAMS
+
+Create a recreation program listing page.
+
+Include:
+- Program name.
+- Category.
+- Description.
+- Location.
+- Schedule.
+- Age group.
+- Availability.
+- Registration status.
+
+Features:
+- Search programs.
+- Filter by category.
+- View program details.
+- Register for a program using demo data.
+- Show registration confirmation.
+
+---
+
+# 16. PERMITS & BOOKINGS
+
+Create a simplified public booking and permit module.
+
+Include:
+- Facility booking.
+- Park permits.
+- Recreation facility reservations.
+- Booking history.
+- Application status.
+
+Application statuses:
+- Pending
+- Approved
+- Rejected
+- Cancelled
+
+Allow users to submit a demo application and view its status.
+
+---
+
+# 17. EVENTS & NEWS
+
+Create an events and announcements page.
+
+Include:
+- Upcoming events.
+- Community activities.
+- Public notices.
+- Latest news.
+- Event details.
+- Event dates.
+- Locations.
+
+Features:
+- Search.
+- Category filtering.
+- Event details.
+- Save/favourite events.
+
+---
+
+# 18. CONTACT & SUPPORT
+
+Create a professional contact page.
+
+Include:
+- Contact form.
+- Subject.
+- Name.
+- Email.
+- Message.
+- Department selection.
+- Form validation.
+- Submission confirmation.
+
+Also include:
+- Frequently Asked Questions.
+- Ferry-related questions.
+- Booking-related questions.
+- Accessibility support information.
+
+Use demo submission handling.
+
+---
+
+# 19. GLOBAL SEARCH
+
+Implement functional global search.
+
+Users should be able to search across:
+- Ferry routes.
+- Ferry schedules.
+- Parks.
+- Recreation programs.
+- Events.
+- Announcements.
+
+Requirements:
+- Search suggestions.
+- Search result categorization.
+- Clear search option.
+- Empty-state messages.
+- Clickable search results.
+
+The search must work with local demo data.
+
+---
+
+# 20. ACCESSIBILITY FEATURES
+
+Accessibility is an important project requirement.
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Screen-reader-friendly labels.
+- ARIA attributes where needed.
+- Accessible form validation.
+- High contrast.
+- Readable typography.
+- Proper color contrast.
+- Alternative text for meaningful images.
+
+Include an accessibility settings panel with:
+- Increase text size.
+- Decrease text size.
+- High contrast mode.
+- Reduce motion preference.
+
+Make sure accessibility settings actually change the interface.
+
+---
+
+# 21. MULTILINGUAL SUPPORT
+
+Implement a language selector.
+
+Support:
+- English
+- French
+
+Use a lightweight translation dictionary.
+
+Translate primary navigation, common buttons, major interface labels, booking actions, and important status messages.
+
+The language selector must actually change the displayed interface rather than simply showing a dropdown.
+
+---
+
+# 22. ROLE-BASED ACCESS CONTROL
+
+Implement a demonstration authentication and role-switching system.
+
+Available demo accounts:
+
+- Citizen
+- Operations Staff
+- Administrator
+- Senior Management
+
+Provide a demo login panel with role selection.
+
+For demonstration purposes, users should be able to enter a role without needing a real password.
+
+### Citizen
+Can:
+- View ferry schedules.
+- Book tickets.
+- View booking history.
+- Explore parks.
+- Register for programs.
+- View announcements.
+
+### Operations Staff
+Can:
+- View operational dashboard.
+- Update ferry statuses.
+- Manage schedules.
+- View passenger bookings.
+- Create operational alerts.
+
+### Administrator
+Can:
+- Access all management modules.
+- Manage users.
+- Manage routes.
+- Manage ferries.
+- Manage schedules.
+- Manage content.
+- View reports.
+
+### Senior Management
+Can:
+- View analytics.
+- View KPIs.
+- View operational performance.
+- View booking trends.
+- View engagement metrics.
+
+Hide unauthorized management actions based on role.
+
+IMPORTANT: This is a demo role simulation, not production-grade authentication. Make that limitation clear in the documentation.
+
+---
+
+# 23. ANALYTICS & KPI DASHBOARD
+
+Create an analytics page for senior management.
+
+Include the following KPIs:
+
+- Website bounce rate.
+- Average session duration.
+- Mobile usage percentage.
+- Ferry information page visits.
+- Search success rate.
+- Total bookings.
+- Passenger volume.
+- Ferry service punctuality.
+- Route utilization.
+
+Use Recharts to create:
+
+1. Daily passenger bookings line chart.
+2. Passenger distribution by route.
+3. Ferry service status pie chart.
+4. Monthly passenger traffic chart.
+5. Booking trends chart.
+
+Use realistic seeded demo data.
+
+Add date-range filters wherever appropriate.
+
+Include a clear explanation that analytics are simulated demonstration data, not actual PF&R website analytics.
+
+---
+
+# 24. DEMO DATA AND INITIALIZATION SYSTEM
+
+THIS IS A CRITICAL REQUIREMENT.
+
+The project must be fully demonstrable immediately after starting the application.
+
+Create a centralized demo data initialization system.
+
+Seed data must include:
+
+### Users
+At least 12 sample users with different roles.
+
+### Ferries
+At least 6 sample ferries.
+
+### Routes
+At least 4 ferry routes.
+
+### Schedules
+At least 15 upcoming ferry schedules.
+
+### Passengers
+At least 20 sample passengers.
+
+### Bookings
+At least 20 sample bookings.
+
+### Alerts
+At least 8 sample service alerts.
+
+### Parks
+At least 6 sample parks.
+
+### Recreation Programs
+At least 8 sample programs.
+
+### Events
+At least 8 sample events.
+
+### Additional Data
+Include facility permits, contact submissions, activity logs, and analytics records.
+
+Use realistic and internally consistent data.
+
+### Demo Initialization
+
+On the first application launch:
+
+- Detect whether demo data already exists.
+- Initialize the seed data automatically.
+- Store it in localStorage.
+- Load all dashboards using the same centralized data source.
+
+### Explore Demo Button
+
+On the landing page, clicking Explore Demo should:
+
+1. Initialize demo data if necessary.
+2. Enter demo mode.
+3. Open the demo role selector or public dashboard.
+4. Make all major application modules accessible.
+5. Display a small "Demo Mode" indicator.
+6. Avoid requiring any external configuration.
+
+### Reset Demo
+
+Provide a Reset Demo Data action in the admin or demo settings.
+
+It should:
+- Ask for confirmation.
+- Restore the original seed data.
+- Clear demo modifications.
+- Refresh the application state.
+
+---
+
+# 25. APPLICATION PERFORMANCE
+
+Optimize the application for speed.
+
+Requirements:
+- Lazy-load major routes.
+- Avoid unnecessary component re-renders.
+- Use reusable components.
+- Optimize images.
+- Avoid excessively large dependencies.
+- Use pagination or sensible limits for large tables.
+- Avoid unnecessary background intervals.
+- Clean up timers when components unmount.
+- Use efficient state management.
+
+The interface should feel fast and responsive.
+
+---
+
+# 26. SECURITY AND DATA VALIDATION
+
+Even though the project uses demo data, implement good development practices.
+
+- Validate all form inputs.
+- Sanitize user-generated content before rendering.
+- Prevent unauthorized role-based actions in the application logic.
+- Avoid exposing sensitive information.
+- Use safe localStorage access.
+- Handle malformed or missing stored data.
+- Require confirmation for destructive operations.
+
+Do not store real passwords or payment details.
+
+Document that production deployment requires HTTPS, server-side authorization, secure authentication, and a persistent backend.
+
+---
+
+# 27. PROJECT STRUCTURE
+
+Use a clean, scalable folder structure similar to:
+
+src/
+  assets/
+  components/
+    common/
+    layout/
+    navigation/
+    dashboard/
+    charts/
+    tables/
+    forms/
+    maps/
+  pages/
+    public/
+    ferry/
+    booking/
+    passenger/
+    staff/
+    admin/
+    analytics/
+    parks/
+    recreation/
+    events/
+    support/
+  context/
+  hooks/
+  services/
+    api/
+    demo/
+    storage/
+  data/
+    seed/
+  types/
+  utils/
+  constants/
+  styles/
+
+Keep components modular and reusable.
+
+Separate:
+- UI components.
+- Business logic.
+- Data models.
+- State management.
+- Demo data.
+- Service functions.
+
+---
+
+# 28. RESEARCH PAPER / PROJECT DOCUMENTATION
+
+The internship submission requires research and documentation.
+
+Create a professional documentation section or separate project documentation files.
+
+Prepare the following:
+
+## A. Project Report
+
+Include:
+
+1. Introduction.
+2. Problem Statement.
+3. Project Objectives.
+4. Existing System Analysis.
+5. Proposed System.
+6. Scope of the Project.
+7. Target Users.
+8. Functional Requirements.
+9. Non-Functional Requirements.
+10. Technology Stack.
+11. System Architecture.
+12. Database/Data Model.
+13. Module Descriptions.
+14. Implementation Details.
+15. Testing.
+16. Limitations.
+17. Future Enhancements.
+18. Conclusion.
+
+## B. Research Paper: EDA, Insights & Recommendations
+
+Create a separate research document.
+
+Include:
+
+- Research objective.
+- Data source and methodology.
+- Explanation of demo dataset.
+- Exploratory Data Analysis.
+- Passenger booking distribution.
+- Route-wise passenger demand.
+- Service delay distribution.
+- Peak-hour demand analysis.
+- Booking trends.
+- Service utilization.
+- Data visualizations.
+- Key insights.
+- Recommendations for PF&R.
+
+IMPORTANT: Clearly identify all generated figures and findings as based on simulated demo data. Do not present simulated findings as actual Toronto government statistics.
+
+## C. Deployment and Handover Documentation
+
+Include:
+- Installation instructions.
+- Environment requirements.
+- Project setup.
+- How to run locally.
+- Demo access instructions.
+- Role descriptions.
+- Data structure.
+- Reset-demo instructions.
+- Known limitations.
+- Future backend integration recommendations.
+
+Create actual Markdown documentation files in the project.
+
+---
+
+# 29. TESTING REQUIREMENTS
+
+Before considering the application complete, test all important workflows.
+
+### Public Portal
+- Navigation works.
+- Global search works.
+- Ferry information displays correctly.
+- Filters work.
+- Language switching works.
+- Accessibility controls work.
+
+### Ferry Operations
+- Routes display correctly.
+- Schedule filters work.
+- Ferry status updates work.
+- Alerts are displayed correctly.
+- Map interactions work.
+
+### Booking
+- Booking workflow works.
+- Validation works.
+- Capacity limits are enforced.
+- Booking confirmation works.
+- Cancellation restores capacity.
+
+### Staff Dashboard
+- Staff can update ferry status.
+- Staff can manage schedules.
+- Staff can create alerts.
+- Changes appear in the public portal.
+
+### Admin Dashboard
+- CRUD operations work.
+- Role permissions work.
+- User management works.
+- Demo reset works.
+
+### Analytics
+- Charts render.
+- Filters update visualizations.
+- Data is internally consistent.
+
+### Responsive Design
+Test:
+- Desktop: 1440px.
+- Laptop: 1024px.
+- Tablet: 768px.
+- Mobile: 375px.
+
+Fix layout problems, overflow, broken navigation, and console errors.
+
+---
+
+# 30. FINAL EXECUTION INSTRUCTIONS
+
+Follow this development sequence:
+
+PHASE 1: Inspect the existing project.
+
+- Check existing files.
+- Identify the framework.
+- Preserve working configurations.
+- Do not unnecessarily overwrite existing code.
+
+PHASE 2: Set up the foundation.
+
+- Configure the design system.
+- Configure routing.
+- Create application layouts.
+- Create reusable UI components.
+- Define TypeScript data models.
+
+PHASE 3: Implement demo infrastructure.
+
+- Create seed data.
+- Create localStorage services.
+- Implement shared application state.
+- Implement demo initialization.
+- Implement role switching.
+
+PHASE 4: Build the application.
+
+- Public website.
+- Ferry management.
+- Interactive schedules.
+- Route map.
+- Passenger management.
+- Booking and ticketing.
+- Alerts.
+- Staff dashboard.
+- Admin dashboard.
+- Parks and recreation.
+- Events and support.
+- Analytics.
+
+PHASE 5: Implement interactive behavior.
+
+- CRUD operations.
+- Search.
+- Filters.
+- Forms.
+- Modals.
+- Notifications.
+- Status simulation.
+- Capacity validation.
+- Accessibility.
+- Language switching.
+
+PHASE 6: Documentation.
+
+- Project report.
+- EDA research paper.
+- Deployment guide.
+
+PHASE 7: Testing and finalization.
+
+- Run the application.
+- Resolve TypeScript errors.
+- Resolve build errors.
+- Fix runtime errors.
+- Test all critical workflows.
+- Check responsive layouts.
+- Verify demo mode works from a fresh launch.
+
+Do not stop after creating the home page or dashboard.
+
+Do not replace functional modules with static screenshots.
+
+Do not claim a feature is implemented unless it actually works.
+
+If a feature cannot be connected to a real external service, implement a functional local simulation and clearly label it.
+
+If time or complexity becomes a constraint, prioritize complete and working core functionality over superficial features.
+
+---
+
+# 31. FINAL ACCEPTANCE CRITERIA
+
+The application will only be considered complete when:
+
+- [ ] A professional public homepage exists.
+- [ ] Explore Demo works with one click.
+- [ ] All modules have working navigation.
+- [ ] Ferry routes and schedules display correctly.
+- [ ] Real-time status simulation works.
+- [ ] Interactive ferry map works without external API credentials.
+- [ ] Passenger management works.
+- [ ] Booking and ticket generation work.
+- [ ] Ferry capacity validation works.
+- [ ] Alerts and announcements work.
+- [ ] Staff dashboard works.
+- [ ] Admin dashboard works.
+- [ ] Role-based permissions work.
+- [ ] Parks and trails module works.
+- [ ] Recreation programs module works.
+- [ ] Permits and bookings module works.
+- [ ] Events and news module works.
+- [ ] Global search works.
+- [ ] Accessibility settings work.
+- [ ] English/French language switching works.
+- [ ] Analytics dashboards work.
+- [ ] Demo data persists after refreshing.
+- [ ] Reset demo restores original data.
+- [ ] Mobile and tablet layouts work.
+- [ ] Documentation is included.
+- [ ] Production build completes successfully.
+- [ ] No critical runtime errors remain.
+
+# FINAL INSTRUCTION
+
+Build a polished, complete, realistic, and fully interactive ferry operations and passenger management platform.
+
+The most important objective is to deliver an application that an internship evaluator can open, explore, and test without any setup beyond starting the project.
+
+Make the Explore Demo experience effortless.
+
+Every major module should contain meaningful demo data and functional interactions.
+
+The final product should resemble a professional municipal digital service and demonstrate strong frontend engineering, software architecture, data management, UI/UX design, and practical problem-solving skills.
+
+**Start by inspecting the existing project, then implement the complete application. Do not just provide a development plan or code snippets. Actually create and integrate the working application files.**
